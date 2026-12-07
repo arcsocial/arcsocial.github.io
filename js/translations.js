@@ -12,7 +12,7 @@ const TRANSLATIONS = {
     'noResults': 'No books found',
     'newSearch': 'New Search',
     'title': 'ARC Social Library',
-    'tagline': 'Library in Aundh, Pune offering Marathi and English books having a tie-up with Pune Marathi Granthalay giving you access to over 1.25 lakh books. We organize various art, reading and craft activites building an engaging community for Aundh. Join us to explore and part-take in our upcoming activities.',
+    'tagline': 'Library in Aundh, Pune offering Marathi and English books having a tie-up with Pune Marathi Granthalay giving you access to over 1.25 lakh books. We organize various art, reading and craft activities building an engaging community for Aundh. Join us to explore and participate in our upcoming activities.',
     'browse': 'Browse our collection',
     'newBooks': 'Newly Added Books',
     'activities': 'Upcoming Activities',
