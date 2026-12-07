@@ -80,7 +80,10 @@ export function initializeUI(apiClient, getTranslations) {
 
   function displayEvents(items) {
     const itemList = document.getElementById('activitiesList');
-    if (!items.length) return;
+    if (!items.length) {
+      itemList.style.display = "none"; // To hide;
+      return;
+    }
     let html = '';
     itemList.innerHTML = '';
     items.forEach(item => {
