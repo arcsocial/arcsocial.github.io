@@ -1,0 +1,694 @@
+/*
+ * ARC Social · multi-page additions
+ *
+ * Extra styles for the separate pages (About, Catalogue, Activities, Gallery,
+ * Visit). Loaded after styles.css, so these rules win where both set a value.
+ */
+
+/* ------------------------------------------------------------
+ * Page introduction (top of inner pages)
+ * ------------------------------------------------------------ */
+.page-hero {
+  padding-top: 64px;
+  padding-bottom: 24px;
+  max-width: 1100px;
+}
+
+.page-hero h1 {
+  margin: 18px 0;
+  /* family, size and weight: see "Headings" at the end of this file */
+}
+
+.page-hero > p:last-child {
+  max-width: 650px;
+  font-size: 1.12rem;
+  line-height: 1.75;
+  color: #68665f;
+}
+
+.home-tiles {
+  padding-top: 30px;
+}
+
+/* Tighter vertical rhythm between stacked sections */
+.page-hero + .section-pad {
+  padding-top: 32px;
+}
+
+.page-shell.section-pad + .section-pad:not(.reels-section) {
+  padding-top: 0;
+}
+
+.visit-copy h2 {
+  margin-bottom: 24px;
+}
+
+/* ------------------------------------------------------------
+ * About page: story and values
+ * ------------------------------------------------------------ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 60px;
+}
+
+.about-grid h2 {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.2vw, 52px);
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -.035em;
+}
+
+.about-grid p {
+  line-height: 1.8;
+  color: #666;
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.value-grid article {
+  background: #fff;
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.value-grid article > span {
+  color: #8f5f3d; /* 5.4:1 on white (was #b17b55 at 3.6:1) */
+  font-size: .8rem;
+}
+
+.value-grid h3 {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.value-grid p {
+  line-height: 1.65;
+  color: #6c6a64;
+}
+
+/* ------------------------------------------------------------
+ * Catalogue page: help panel, filters and search
+ * ------------------------------------------------------------ */
+.catalogue-help {
+  padding: 34px;
+  background: #eee9dc;
+  border-radius: 16px;
+  margin: 32px 0 0;
+}
+
+.catalogue-help h2 {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 500;
+}
+
+.catalogue-help p {
+  color: #666;
+}
+
+.filter-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-grid input,
+.filter-grid select {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ddd8ce;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+}
+
+.catalogue-search input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  padding: 12px;
+}
+
+.catalogue-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #ded9cf;
+  border-radius: 12px;
+  background: #fff;
+  margin: 24px 0;
+}
+
+.catalogue-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.clear-filters {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  cursor: pointer;
+  color: #655b4e;
+}
+
+/* ------------------------------------------------------------
+ * Small print and navigation tweaks
+ * ------------------------------------------------------------ */
+.mobile-nav small {
+  display: block;
+  font-size: inherit; /* browsers shrink <small> a step; use the menu's own size */
+}
+
+.site-header .desktop-nav a {
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------
+ * Responsive: phones and small tablets (760px and below)
+ * ------------------------------------------------------------ */
+@media (max-width: 760px) {
+  .page-hero {
+    padding-top: 40px;
+    padding-bottom: 16px;
+  }
+  .page-hero + .section-pad {
+    padding-top: 24px;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .value-grid {
+    grid-template-columns: 1fr;
+  }
+  .catalogue-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-tiles .quick-links {
+    grid-template-columns: 1fr 1fr;
+  }
+  .visit-grid {
+    gap: 26px;
+  }
+  .site-header .desktop-nav {
+    display: none;
+  }
+}
+
+/* Catalogue search box: the ⌕ icon and the text field on one row.
+   The Search button sits after the filters, in .catalogue-actions. */
+.catalogue-search {
+  box-sizing: border-box;
+  height: auto;
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 26px;
+  padding: 6px 10px;
+}
+
+.catalogue-search input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.filter-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+  row-gap: 20px;
+  margin-top: 0;
+}
+
+.filter-grid label {
+  min-width: 0;
+  gap: 9px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.filter-grid label > span {
+  display: block;
+  min-height: 1.45em;
+}
+
+/* Explicit sizes: these fields otherwise inherit the small label text. */
+.filter-grid input,
+.filter-grid select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.filter-grid select option {
+  font-size: 14px;
+}
+
+/* Actions after the filters: Clear filters on the left, Search on the right. */
+.catalogue-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.catalogue-actions .button {
+  min-width: 220px;
+  min-height: 48px;
+  font-size: 14px;
+}
+
+.catalogue-controls {
+  font-size: 14px;
+}
+
+.clear-filters {
+  padding: 6px 0;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .filter-grid {
+    grid-template-columns: 1fr;
+    row-gap: 15px;
+  }
+  /* Phones: full-width Search button with Clear filters below it. */
+  .catalogue-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .catalogue-actions .button {
+    width: 100%;
+    min-width: 0;
+  }
+  .catalogue-actions .clear-filters {
+    align-self: flex-start;
+  }
+  /* 16px stops iPhones zooming in when a field is tapped. */
+  .filter-grid input,
+  .filter-grid select,
+  .filter-grid select option {
+    font-size: 16px;
+  }
+}
+
+/* ------------------------------------------------------------
+ * Home page: secondary lines under titles (e.g. "Explore the catalogue",
+ * "Through our association with…"), larger and darker so they read on phones.
+ * Regular weight is kept so the bold titles above still stand out.
+ * ------------------------------------------------------------ */
+.hero-proof small,
+.photo-note small,
+.quick-links small {
+  color: #56635a; /* 5.8:1 contrast on the page background (the shared --muted is 4.4:1) */
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.hero-proof strong {
+  font-size: 13px; /* keep the title at least as large as its note */
+}
+
+@media (max-width: 640px) {
+  .hero-proof small,
+  .photo-note small,
+  .quick-links small {
+    font-size: 11px;
+  }
+  .hero-proof strong,
+  .quick-links strong {
+    font-size: 12px;
+  }
+}
+
+/* ------------------------------------------------------------
+ * Secondary text, the same on every page (two levels):
+ *  1. Intro paragraph under each page's main heading: 17px (15px on phones)
+ *  2. Supporting paragraphs inside sections:           15px (13px on phones)
+ * One grey for both: #56635a (5.8:1 contrast on the page background).
+ * Small labels, photo captions and tile lines are not part of this.
+ * ------------------------------------------------------------ */
+.hero-intro,
+.catalogue-hero p:not(.eyebrow),
+.page-hero > p:not(.eyebrow) {
+  color: #56635a;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.section-side-copy,
+.catalogue-promo p:not(.eyebrow),
+.catalogue-help p:not(.eyebrow),
+.about-grid p:not(.eyebrow),
+.value-grid p:not(.eyebrow),
+.reels-loading {
+  color: #56635a;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* The finder hint sits on the dark green panel: same size, its own light colour. */
+.finder-message {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .hero-intro,
+  .catalogue-hero p:not(.eyebrow),
+  .page-hero > p:not(.eyebrow) {
+    font-size: 15px;
+  }
+  .section-side-copy,
+  .catalogue-promo p:not(.eyebrow),
+  .catalogue-help p:not(.eyebrow),
+  .about-grid p:not(.eyebrow),
+  .value-grid p:not(.eyebrow),
+  .reels-loading,
+  .finder-message {
+    font-size: 13px;
+  }
+}
+
+/* ------------------------------------------------------------
+ * Headings: the Home page style on every page (Playfair Display, medium weight).
+ * Main title (h1) on each page: same size everywhere, 1px smaller on phones.
+ * ------------------------------------------------------------ */
+.hero h1,
+.catalogue-hero h1,
+.page-hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(42px, 5.2vw, 66px);
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -.035em;
+}
+
+@media (max-width: 900px) {
+  .hero h1,
+  .catalogue-hero h1,
+  .page-hero h1 {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero h1,
+  .catalogue-hero h1,
+  .page-hero h1 {
+    font-size: clamp(41px, calc(12vw - 1px), 53px);
+  }
+  .about-grid h2 {
+    font-size: 39px;
+  }
+  .catalogue-help h2 {
+    font-size: 26px;
+  }
+}
+
+/* Section headings (h2): one size on every page, the Home size. */
+.section-heading h2,
+.moments-heading h2,
+.visit-copy h2,
+.about-grid h2 {
+  font-size: clamp(36px, 4.2vw, 52px);
+}
+
+@media (max-width: 640px) {
+  .section-heading h2,
+  .moments-heading h2,
+  .visit-copy h2,
+  .about-grid h2 {
+    font-size: 39px;
+  }
+}
+
+/* ------------------------------------------------------------
+ * Small text and card titles, the same on every page:
+ *  1. Small labels (eyebrows, tags, field and photo labels): 11px (10px on phones)
+ *  2. Captions under titles and in the footer:                12px (11px on phones)
+ *  3. Card titles, small cards:                              15px (14px on phones)
+ *  4. Card titles, feature cards:                            24px (22px on phones)
+ * Section headings share the rule above, including the catalogue
+ * and call-to-action headings. The big featured activity card
+ * (.activity-overlay h3) keeps its own larger size on purpose.
+ * ------------------------------------------------------------ */
+.eyebrow,
+.tag,
+.moment-label,
+.finder-kicker,
+.visit-detail small,
+.filter-grid label,
+.pmg-badge {
+  font-size: 11px;
+}
+
+.hero-proof small,
+.photo-note small,
+.quick-links small,
+.finder-count,
+.finder-bottom a,
+.activity-overlay p,
+.activity-caption p,
+.footer-inner > p,
+.footer-inner > small {
+  font-size: 12px;
+}
+
+.photo-note strong,
+.quick-links strong,
+.reel-embed-title,
+.book-row-title {
+  font-size: 15px;
+}
+
+.activity-caption h3,
+.catalogue-promo h3,
+.value-grid h3 {
+  font-size: 24px;
+}
+
+.catalogue-intro h2,
+.catalogue-help h2 {
+  font-size: clamp(36px, 4.2vw, 52px);
+}
+
+@media (max-width: 640px) {
+  .eyebrow,
+  .tag,
+  .moment-label,
+  .finder-kicker,
+  .visit-detail small,
+  .filter-grid label,
+  .pmg-badge {
+    font-size: 10px;
+  }
+  .hero-proof small,
+  .photo-note small,
+  .quick-links small,
+  .finder-count,
+  .finder-bottom a,
+  .activity-overlay p,
+  .activity-caption p,
+  .footer-inner > p,
+  .footer-inner > small {
+    font-size: 11px;
+  }
+  .photo-note strong,
+  .quick-links strong,
+  .reel-embed-title,
+  .book-row-title {
+    font-size: 14px;
+  }
+  .activity-caption h3,
+  .catalogue-promo h3,
+  .value-grid h3 {
+    font-size: 22px;
+  }
+  .catalogue-intro h2,
+  .catalogue-help h2 {
+    font-size: 39px;
+  }
+}
+
+/* ------------------------------------------------------------
+ * Pune Marathi book lists (pune-marathi-book-list.html)
+ * One card per genre; each opens a PDF in a new tab.
+ * ------------------------------------------------------------ */
+/* Page introduction: reuses the home hero (.hero, .hero-visual, .hero-photo)
+   with one photo, but shorter, so the genre cards follow closely. */
+.book-list-hero {
+  min-height: 0;
+  padding-bottom: 24px;
+}
+
+.book-list-hero + .section-pad {
+  padding-top: 32px;
+}
+
+.book-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.book-list-grid > a {
+  min-height: 91px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 13px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.book-list-grid > a:hover,
+.book-list-grid > a:focus-visible {
+  border-color: var(--green);
+  background: var(--paper-deep);
+}
+
+.book-list-grid strong,
+.book-list-grid small {
+  display: block;
+}
+
+.book-list-grid strong {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.book-list-grid small {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.book-list-arrow {
+  color: var(--green);
+  font-size: 18px;
+}
+
+@media (max-width: 640px) {
+  .book-list-hero + .section-pad {
+    padding-top: 24px;
+  }
+
+  .book-list-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .book-list-grid > a {
+    min-height: 78px;
+    padding: 14px;
+  }
+}
+
+/* ------------------------------------------------------------
+ * Marathi (Devanagari) adjustments
+ * js/site.js sets <html lang="mr"> when Marathi is chosen.
+ *  - Wide letter-spacing breaks the headline stroke that joins
+ *    Devanagari letters, and there are no capitals to space out,
+ *    so labels drop it and grow to a readable size instead.
+ *  - Devanagari has vowel marks above and below the letters, so
+ *    headings need more line height and no negative tracking.
+ * ------------------------------------------------------------ */
+html:lang(mr) .eyebrow,
+html:lang(mr) .visit-detail small,
+html:lang(mr) .filter-grid label,
+html:lang(mr) .moment-label,
+html:lang(mr) .tag,
+html:lang(mr) .finder-kicker,
+html:lang(mr) .pmg-badge {
+  letter-spacing: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html:lang(mr) .announcement,
+html:lang(mr) .announcement-right {
+  letter-spacing: 0;
+  font-size: 11px;
+}
+
+/* Small captions: at least 12px in Marathi (11px is the floor on phones) */
+html:lang(mr) .hero-proof small,
+html:lang(mr) .photo-note small,
+html:lang(mr) .quick-links small,
+html:lang(mr) .finder-count,
+html:lang(mr) .finder-bottom a,
+html:lang(mr) .activity-overlay p,
+html:lang(mr) .activity-caption p,
+html:lang(mr) .footer-inner > p,
+html:lang(mr) .footer-inner > small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+html:lang(mr) h1,
+html:lang(mr) h2,
+html:lang(mr) h3,
+html:lang(mr) h4 {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+@media (max-width: 640px) {
+  html:lang(mr) .eyebrow,
+  html:lang(mr) .visit-detail small,
+  html:lang(mr) .filter-grid label,
+  html:lang(mr) .moment-label,
+  html:lang(mr) .tag,
+  html:lang(mr) .finder-kicker,
+  html:lang(mr) .pmg-badge,
+  html:lang(mr) .hero-proof small,
+  html:lang(mr) .photo-note small,
+  html:lang(mr) .quick-links small,
+  html:lang(mr) .finder-count,
+  html:lang(mr) .finder-bottom a,
+  html:lang(mr) .activity-overlay p,
+  html:lang(mr) .activity-caption p,
+  html:lang(mr) .footer-inner > p,
+  html:lang(mr) .footer-inner > small {
+    font-size: 11px;
+  }
+  html:lang(mr) .announcement,
+  html:lang(mr) .announcement-right {
+    font-size: 10px;
+  }
+}

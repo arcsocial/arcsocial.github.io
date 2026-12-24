@@ -1,2 +1,11 @@
 libraryapi/
 *.code-workspace
+.DS_Store
+
+# Internal docs and test page: kept locally, not published
+README.md
+IMAGE-GUIDE.md
+INSTAGRAM-REELS-GUIDE.md
+plan-design/
+test.html
+media/**/README.txt

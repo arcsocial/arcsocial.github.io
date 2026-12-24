@@ -1,0 +1,229 @@
+<!doctype html>
+<!-- ARC Social · Pune Marathi Granthalay book lists (PDFs on Google Drive) -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta
+      name="description"
+      content="Genre-wise book lists from the Pune Marathi Granthalay collection of 1.25 lakh books, available to ARC Social members in Aundh, Pune."
+      data-i18n-attr="content:meta.booklist.description">
+  <title data-i18n="meta.booklist.title">Pune Marathi Granthalay Book List by Genre | ARC Social</title>
+  <link rel="canonical" href="https://arcsocial.in/pune-marathi-book-list.html">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="media/logo.jpeg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="media/logo.jpeg">
+
+  <!-- Link previews (Open Graph, Twitter) -->
+  <meta property="og:title" content="Pune Marathi Granthalay Book List by Genre | ARC Social">
+  <meta property="og:description" content="Genre-wise book lists from the Pune Marathi Granthalay collection of 1.25 lakh books, available to ARC Social members in Aundh, Pune.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://arcsocial.in/pune-marathi-book-list.html">
+  <meta property="og:image" content="https://arcsocial.in/media/photos/home-hero.jpg">
+  <meta property="og:site_name" content="ARC Social">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:locale:alternate" content="mr_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pune Marathi Granthalay Book List by Genre | ARC Social">
+  <meta name="twitter:description" content="Genre-wise book lists from the Pune Marathi Granthalay collection of 1.25 lakh books, available to ARC Social members in Aundh, Pune.">
+  <meta name="twitter:image" content="https://arcsocial.in/media/photos/home-hero.jpg">
+
+  <!-- Google Analytics (same property as the previous site) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6PELVN4Z6E"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6PELVN4Z6E');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261224">
+  <link rel="stylesheet" href="site.css?v=20261224">
+</head>
+<body>
+
+  <!-- Announcement bar -->
+  <div class="announcement">
+    <span data-i18n="common.announcement.your-neighbourhood-library">YOUR NEIGHBOURHOOD LIBRARY</span>
+    <span class="announcement-right" data-i18n="common.announcement.aundh-pune-mon-sat">Aundh, Pune · Mon–Sat</span>
+  </div>
+
+  <!-- Site header: logo, main navigation and language switch -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="media/logo.jpeg" data-image="logo" alt="ARC Social logo">
+      <span>
+        <strong>ARC Social</strong>
+        <small>READ · CREATE · CONNECT</small>
+      </span>
+    </a>
+
+    <!-- Main navigation (hidden on small screens, see .mobile-nav) -->
+    <nav class="desktop-nav">
+      <a href="index.html" data-i18n="common.nav.home">Home</a>
+      <a href="catalogue.html" data-i18n="common.nav.the-library">The library</a>
+      <a href="activities.html" data-i18n="common.nav.activities">Activities</a>
+      <a href="gallery.html" data-i18n="common.nav.our-moments">Our moments</a>
+      <a href="about.html" data-i18n="common.nav.about">About</a>
+      <a href="visit.html" data-i18n="common.nav.visit">Visit</a>
+    </nav>
+
+    <!-- Language switch (English / Marathi) and call to action -->
+    <div class="header-actions">
+      <button class="language-switch active" data-lang="en" aria-pressed="true">EN</button>
+      <span class="lang-divider">/</span>
+      <button class="language-switch" data-lang="mr" aria-pressed="false">मराठी</button>
+      <a class="header-cta" href="catalogue.html" data-i18n="common.header.explore-books">Explore books ↗︎</a>
+    </div>
+  </header>
+  <main>
+
+    <!-- Page introduction with a single photo (same framed look as the home hero, no slideshow).
+         The photo is set in js/site-images.js (bookListHero): media/photos/book-list-hero.jpg -->
+    <section class="hero book-list-hero page-shell">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="booklist.pune-marathi-granthalay">PUNE MARATHI GRANTHALAY</p>
+        <h1 data-i18n-html="booklist.a-treasure-trove">A treasure trove<br>of 1.25L books.</h1>
+        <p class="hero-intro" data-i18n="booklist.browse-the-book-lists">
+          Browse the book lists by genre. Each list opens as a PDF in a new tab. Ask us at the library
+          to borrow any book.
+        </p>
+      </div>
+      <div class="hero-visual">
+        <img
+            alt="Shelves of Marathi books"
+            class="hero-photo"
+            src="media/photos/book-list-hero.jpg"
+            data-image="bookListHero"
+            data-i18n-attr="alt:booklist.alt.shelves-of-marathi-books">
+      </div>
+    </section>
+
+    <!-- Genre book lists: each card opens a Google Drive PDF in a new tab.
+         To change a list, replace the file id in its link. -->
+    <section class="page-shell section-pad">
+      <div
+          class="book-list-grid"
+          role="group"
+          aria-label="Book lists by genre"
+          data-i18n-attr="aria-label:booklist.aria.book-lists-by-genre">
+        <a href="https://drive.google.com/file/d/1JveCxKm_QRFir_D3DTY1-fuR7gbqbmr8/preview" target="_blank" rel="noopener">
+          <span>
+            <strong lang="mr">अध्यात्म</strong>
+            <small data-i18n="booklist.genre.spirituality">Spirituality</small>
+          </span>
+          <span class="book-list-arrow" aria-hidden="true">↗︎</span>
+        </a>
+        <a href="https://drive.google.com/file/d/1JuF9ce3qC7y1is_Fre9N98n0AIPbwD-e/preview" target="_blank" rel="noopener">
+          <span>
+            <strong lang="mr">चरित्र</strong>
+            <small data-i18n="booklist.genre.biography">Biography</small>
+          </span>
+          <span class="book-list-arrow" aria-hidden="true">↗︎</span>
+        </a>
+        <a href="https://drive.google.com/file/d/1JxH2bA4fA2Az0cU3fWH_l9kP9phTokYC/preview" target="_blank" rel="noopener">
+          <span>
+            <strong lang="mr">इतिहास</strong>
+            <small data-i18n="booklist.genre.history">History</small>
+          </span>
+          <span class="book-list-arrow" aria-hidden="true">↗︎</span>
+        </a>
+        <a href="https://drive.google.com/file/d/1JwZELzx1zutW7iIKv30IKG1d6H5F-N_3/preview" target="_blank" rel="noopener">
+          <span>
+            <strong lang="mr">इंग्रजी</strong>
+            <small data-i18n="booklist.genre.english">English</small>
+          </span>
+          <span class="book-list-arrow" aria-hidden="true">↗︎</span>
+        </a>
+        <a href="https://drive.google.com/file/d/1Jm3BiYzkaK2_qIimGJ1u6fd2ZuEO_Vlm/preview" target="_blank" rel="noopener">
+          <span>
+            <strong lang="mr">कविता</strong>
+            <small data-i18n="booklist.genre.poetry">Poetry</small>
+          </span>
+          <span class="book-list-arrow" aria-hidden="true">↗︎</span>
+        </a>
+        <a href="https://drive.google.com/file/d/1Jp5VbpL8ii6NNq70nJhj4ieQ7CbYM6_f/preview" target="_blank" rel="noopener">
+          <span>
+            <strong lang="mr">लेख</strong>
+            <small data-i18n="booklist.genre.essays">Essays</small>
+          </span>
+          <span class="book-list-arrow" aria-hidden="true">↗︎</span>
+        </a>
+        <a href="https://drive.google.com/file/d/1JpUh6tlwrQt2NWgu-lj9caCaZxVPxuLl/preview" target="_blank" rel="noopener">
+          <span>
+            <strong lang="mr">नाटक</strong>
+            <small data-i18n="booklist.genre.drama">Drama</small>
+          </span>
+          <span class="book-list-arrow" aria-hidden="true">↗︎</span>
+        </a>
+        <a href="https://drive.google.com/file/d/1JxFIudGszmrxSaTfX9A6Vq3eijGohjQ5/preview" target="_blank" rel="noopener">
+          <span>
+            <strong lang="mr">प्रवास</strong>
+            <small data-i18n="booklist.genre.travel">Travel</small>
+          </span>
+          <span class="book-list-arrow" aria-hidden="true">↗︎</span>
+        </a>
+        <a href="https://drive.google.com/file/d/1Jxy9A9he9fgaTKArdRKe2LZwqyMoigk1/preview" target="_blank" rel="noopener">
+          <span>
+            <strong lang="mr">पुराण</strong>
+            <small data-i18n="booklist.genre.mythology">Mythology</small>
+          </span>
+          <span class="book-list-arrow" aria-hidden="true">↗︎</span>
+        </a>
+        <a href="https://drive.google.com/file/d/1JmF4zD5518sFL5A3cvV85NXUC59fH0f_/preview" target="_blank" rel="noopener">
+          <span>
+            <strong lang="mr">कथा</strong>
+            <small data-i18n="booklist.genre.stories">Stories</small>
+          </span>
+          <span class="book-list-arrow" aria-hidden="true">↗︎</span>
+        </a>
+        <a href="https://drive.google.com/file/d/1JoEtkPvxhSQZZeBvk01W8oNhTTwvhpjv/preview" target="_blank" rel="noopener">
+          <span>
+            <strong lang="mr">कादंबरी</strong>
+            <small data-i18n="booklist.genre.novels">Novels</small>
+          </span>
+          <span class="book-list-arrow" aria-hidden="true">↗︎</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site footer -->
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <a class="brand footer-brand" href="index.html">
+        <img src="media/logo.jpeg" data-image="logo" alt="">
+        <span>
+          <strong>ARC Social</strong>
+          <small>READ · CREATE · CONNECT</small>
+        </span>
+      </a>
+      <p data-i18n="common.footer.a-neighbourhood-space-for-books">
+        A neighbourhood space for books, ideas and people.
+      </p>
+      <a href="https://www.instagram.com/arcsoocial/" target="_blank" rel="noopener">Instagram ↗︎</a>
+      <small data-i18n="common.footer.arc-social-aundh-pune">© ARC Social · Aundh, Pune</small>
+    </div>
+  </footer>
+
+  <!-- Bottom navigation bar (small screens only) -->
+  <nav
+      class="mobile-nav"
+      aria-label="Quick navigation"
+      data-i18n-attr="aria-label:common.mobilenav.aria.quick-navigation">
+    <a href="index.html"><span>⌂</span><small data-i18n="common.mobilenav.home">Home</small></a>
+    <a href="catalogue.html"><span>⌕</span><small data-i18n="common.mobilenav.books">Books</small></a>
+    <a href="activities.html"><span>✳︎</span><small data-i18n="common.mobilenav.activities">Activities</small></a>
+    <a href="gallery.html"><span>▧</span><small data-i18n="common.mobilenav.memories">Memories</small></a>
+    <a href="visit.html"><span>⌖</span><small data-i18n="common.mobilenav.visit">Visit</small></a>
+  </nav>
+
+  <!-- Scripts: translations.js must load before site.js -->
+  <script src="js/translations.js?v=20261224"></script>
+  <script src="js/site-images.js?v=20261224"></script>
+  <script src="js/site.js?v=20261224"></script>
+</body>
+</html>

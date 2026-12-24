@@ -1,0 +1,236 @@
+<!doctype html>
+<!-- ARC Social · Catalogue page: search and browse books -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta
+      name="description"
+      content="Search ARC Social&#x27;s Marathi and English library catalogue by title, author, genre and age group. A community library in Aundh, Pune."
+      data-i18n-attr="content:meta.catalogue.description">
+  <title data-i18n="meta.catalogue.title">Search the Library Catalogue | ARC Social, Aundh Pune</title>
+  <link rel="canonical" href="https://arcsocial.in/catalogue.html">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="media/logo.jpeg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="media/logo.jpeg">
+
+  <!-- Link previews (Open Graph, Twitter) -->
+  <meta property="og:title" content="Search the Library Catalogue | ARC Social, Aundh Pune">
+  <meta property="og:description" content="Search ARC Social&#x27;s Marathi and English library catalogue by title, author, genre and age group. A community library in Aundh, Pune.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://arcsocial.in/catalogue.html">
+  <meta property="og:image" content="https://arcsocial.in/media/photos/home-hero.jpg">
+  <meta property="og:site_name" content="ARC Social">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:locale:alternate" content="mr_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Search the Library Catalogue | ARC Social, Aundh Pune">
+  <meta name="twitter:description" content="Search ARC Social&#x27;s Marathi and English library catalogue by title, author, genre and age group. A community library in Aundh, Pune.">
+  <meta name="twitter:image" content="https://arcsocial.in/media/photos/home-hero.jpg">
+
+  <!-- Google Analytics (same property as the previous site) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6PELVN4Z6E"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6PELVN4Z6E');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261224">
+  <link rel="stylesheet" href="site.css?v=20261224">
+</head>
+<body>
+
+  <!-- Announcement bar -->
+  <div class="announcement">
+    <span data-i18n="common.announcement.your-neighbourhood-library">YOUR NEIGHBOURHOOD LIBRARY</span>
+    <span class="announcement-right" data-i18n="common.announcement.aundh-pune-mon-sat">Aundh, Pune · Mon–Sat</span>
+  </div>
+
+  <!-- Site header: logo, main navigation and language switch -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="media/logo.jpeg" data-image="logo" alt="ARC Social logo">
+      <span>
+        <strong>ARC Social</strong>
+        <small>READ · CREATE · CONNECT</small>
+      </span>
+    </a>
+
+    <!-- Main navigation (hidden on small screens, see .mobile-nav) -->
+    <nav class="desktop-nav">
+      <a href="index.html" data-i18n="common.nav.home">Home</a>
+      <a href="catalogue.html" data-i18n="common.nav.the-library">The library</a>
+      <a href="activities.html" data-i18n="common.nav.activities">Activities</a>
+      <a href="gallery.html" data-i18n="common.nav.our-moments">Our moments</a>
+      <a href="about.html" data-i18n="common.nav.about">About</a>
+      <a href="visit.html" data-i18n="common.nav.visit">Visit</a>
+    </nav>
+
+    <!-- Language switch (English / Marathi) and call to action -->
+    <div class="header-actions">
+      <button class="language-switch active" data-lang="en" aria-pressed="true">EN</button>
+      <span class="lang-divider">/</span>
+      <button class="language-switch" data-lang="mr" aria-pressed="false">मराठी</button>
+      <a class="header-cta" href="catalogue.html" data-i18n="common.header.explore-books">Explore books ↗︎</a>
+    </div>
+  </header>
+  <main>
+
+    <!-- Catalogue introduction -->
+    <section class="catalogue-hero page-shell">
+      <div>
+        <p class="eyebrow" data-i18n="catalogue.the-arc-social-collection">
+          THE ARC SOCIAL COLLECTION
+        </p>
+        <h1 data-i18n-html="catalogue.find-a-book-to-get">Find a book<br>to get lost in.</h1>
+        <p data-i18n="catalogue.explore-our-marathi-and-english">
+          Explore our Marathi and English collection. Search by title or author, or narrow things
+          down by genre and age group.
+        </p>
+      </div>
+      <div class="catalogue-hero-image">
+        <img
+            src="media/photos/catalogue-hero.jpg"
+            data-image="catalogueHero"
+            alt="Library bookshelves"
+            data-i18n-attr="alt:catalogue.alt.library-bookshelves">
+      </div>
+    </section>
+
+    <!-- Catalogue workspace: search, filters and results -->
+    <section class="catalogue-workspace page-shell">
+      <div class="catalogue-intro">
+        <div>
+          <p class="eyebrow" data-i18n="catalogue.book-discovery">BOOK DISCOVERY</p>
+          <h2 data-i18n="catalogue.what-would-you-like-to">What would you like to read?</h2>
+        </div>
+      </div>
+
+      <!-- Search box (handled by js/catalogue.js). A search needs 3 characters, or a genre or age group. -->
+      <form class="catalogue-search" id="catalogue-search" novalidate>
+        <span class="search-symbol">⌕</span>
+        <input
+            id="book-search"
+            name="q"
+            type="search"
+            autocomplete="off"
+            placeholder="Search by title or author…"
+            aria-label="Search by title or author"
+            data-i18n-attr="placeholder:catalogue.placeholder.search-by-title-or; aria-label:catalogue.placeholder.search-by-title-or">
+      </form>
+
+      <!-- Filters: genre and age group. Both lists follow the site language. -->
+      <div class="filter-grid">
+        <label>
+          <span data-i18n="catalogue.filter.genre.label">GENRE</span>
+          <select id="genre-filter" form="catalogue-search">
+            <option value="" data-i18n="catalogue.filter.genre.all-genres">All genres</option>
+          </select>
+        </label>
+        <label>
+          <span data-i18n="catalogue.filter.age.label">AGE GROUP</span>
+          <select id="age-filter" form="catalogue-search">
+            <option value="" data-i18n="catalogue.filter.age.all-age-groups">All age groups</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Actions: Clear filters and Search, after the filters -->
+      <div class="catalogue-actions">
+        <button
+            type="button"
+            class="clear-filters"
+            id="clear-filters"
+            data-i18n="catalogue.clear-filters">Clear filters</button>
+        <button
+            class="button button-primary"
+            type="submit"
+            form="catalogue-search"
+            data-i18n="catalogue.search">Search →</button>
+      </div>
+
+      <!-- Status message: the page scrolls here when Search is pressed -->
+      <div class="catalogue-controls">
+        <p class="catalogue-message" id="catalogue-message" aria-live="polite">
+          <span id="catalogue-message-text" data-i18n="catalogue.msg.prompt">Type at least 3 characters of a title or author, or choose a genre or age group, then press Search.</span>
+          <button type="button" class="retry-search" id="retry-search" hidden data-i18n="catalogue.msg.try-again">Try again</button>
+        </p>
+      </div>
+
+      <!-- Results: A–Z jump bar and a list grouped by author surname -->
+      <nav
+          class="alphabet-nav"
+          id="alphabet-nav"
+          hidden
+          aria-label="Jump to letter"
+          data-i18n-attr="aria-label:catalogue.aria.jump-to-letter"></nav>
+      <div class="book-results" id="book-results"></div>
+    </section>
+
+    <!-- Book details pop-up (filled by js/catalogue.js) -->
+    <dialog class="book-dialog" id="book-dialog" aria-labelledby="book-dialog-title">
+      <button
+          type="button"
+          class="book-dialog-close"
+          id="book-dialog-close"
+          aria-label="Close"
+          data-i18n-attr="aria-label:catalogue.detail.close">×</button>
+      <div class="book-dialog-body">
+        <img class="book-dialog-cover" id="book-dialog-cover" alt="" hidden>
+        <div>
+          <h2 id="book-dialog-title"></h2>
+          <dl class="book-dialog-facts">
+            <dt data-i18n="catalogue.detail.author">Author</dt><dd id="book-dialog-author"></dd>
+            <dt data-i18n="catalogue.detail.genre">Genre</dt><dd id="book-dialog-genre"></dd>
+            <dt data-i18n="catalogue.detail.age">Age group</dt><dd id="book-dialog-age"></dd>
+            <dt data-i18n="catalogue.detail.number">Book number</dt><dd id="book-dialog-number"></dd>
+          </dl>
+          <p class="book-dialog-synopsis" id="book-dialog-synopsis"></p>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <!-- Site footer -->
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <a class="brand footer-brand" href="index.html">
+        <img src="media/logo.jpeg" data-image="logo" alt="">
+        <span>
+          <strong>ARC Social</strong>
+          <small>READ · CREATE · CONNECT</small>
+        </span>
+      </a>
+      <p data-i18n="common.footer.a-neighbourhood-space-for-books">
+        A neighbourhood space for books, ideas and people.
+      </p>
+      <a href="https://www.instagram.com/arcsoocial/" target="_blank" rel="noopener">Instagram ↗︎</a>
+      <small data-i18n="common.footer.arc-social-aundh-pune">© ARC Social · Aundh, Pune</small>
+    </div>
+  </footer>
+
+  <!-- Bottom navigation bar (small screens only) -->
+  <nav
+      class="mobile-nav"
+      aria-label="Quick navigation"
+      data-i18n-attr="aria-label:common.mobilenav.aria.quick-navigation">
+    <a href="index.html"><span>⌂</span><small data-i18n="common.mobilenav.home">Home</small></a>
+    <a href="catalogue.html"><span>⌕</span><small data-i18n="common.mobilenav.books">Books</small></a>
+    <a href="activities.html"><span>✳︎</span><small data-i18n="common.mobilenav.activities">Activities</small></a>
+    <a href="gallery.html"><span>▧</span><small data-i18n="common.mobilenav.memories">Memories</small></a>
+    <a href="visit.html"><span>⌖</span><small data-i18n="common.mobilenav.visit">Visit</small></a>
+  </nav>
+
+  <!-- Scripts: translations.js must load before site.js -->
+  <script src="js/translations.js?v=20261224"></script>
+  <script src="js/site-images.js?v=20261224"></script>
+  <script src="js/site.js?v=20261224"></script>
+  <script src="js/catalogue-api.js?v=20261224"></script>
+  <script src="js/catalogue.js?v=20261224"></script>
+</body>
+</html>
