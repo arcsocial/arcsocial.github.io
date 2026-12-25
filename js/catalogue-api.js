@@ -10,9 +10,9 @@
  *   Response: { status: "success", data: [{ Title, Author, Category, Genre, Age, LName, Number }] }
  *             or { status: "error", message }
  *
- * The script only answers pages served from https://arcsocial.in, https://arcsocial.github.io
- * or http://localhost:8000 (it checks `origin`). Opening the file directly (file://) or using
- * another port shows the "could not be reached" message.
+ * The script only answers pages served from https://arcsocial.in or https://arcsocial.github.io
+ * (it checks `origin`). A local copy (localhost or file://) shows the "could not be reached"
+ * message; use test.html, which runs the catalogue page with fake books, to check it locally.
  *
  * Exposes window.ARC_CATALOGUE. Loaded on catalogue.html only, after js/site.js.
  */
@@ -43,7 +43,7 @@
     const result = await response.json();
     if (result.status === "error") throw new Error(`API returned error: ${result.message}`);
     // The script answers {success:false, error:"Unauthorized origin"} when the page is not
-    // served from an allowed address (arcsocial.in, arcsocial.github.io, http://localhost:8000).
+    // served from an allowed address (arcsocial.in, arcsocial.github.io).
     if (result.success === false) throw new Error(`API refused the request: ${result.error}`);
     return Array.isArray(result.data) ? result.data : [];
   }

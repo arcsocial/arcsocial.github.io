@@ -692,3 +692,11 @@ html:lang(mr) h4 {
     font-size: 10px;
   }
 }
+
+/* 404 page: the two links under the message (was an inline style; the CSP allows no inline styles) */
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}

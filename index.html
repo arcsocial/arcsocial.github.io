@@ -4,6 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Content Security Policy: what this page may load. Add a site here before using it
+       (see plan-design/security-hardening.md #6). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.instagram.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://books.google.com https://*.googleusercontent.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googleapis.com https://inputtools.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.instagram.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="theme-color" content="#f7f5ee">
   <meta
       name="description"
@@ -31,12 +34,7 @@
 
   <!-- Google Analytics (same property as the previous site) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6PELVN4Z6E"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-6PELVN4Z6E');
-  </script>
+  <script src="js/analytics.js?v=20261225"></script>
 
   <!-- Structured data: the library's address, hours and contact -->
   <script type="application/ld+json">
@@ -107,7 +105,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css?v=20261225">
-  <link rel="stylesheet" href="site.css?v=20261225">
+  <link rel="stylesheet" href="site.css?v=20261225b">
 </head>
 <body>
 
