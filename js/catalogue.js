@@ -18,22 +18,11 @@
   const t = (key) => window.ARC.t(key) || key;
   const lang = () => window.ARC.getLanguage();
 
-  // Age options per language. Each option sends one request per exact Age value in
-  // the catalogue data (the API matches Age exactly), and the results are merged.
+  // Age options per language. Each must be exactly as written in the Age column of the
+  // catalogue sheet (Booksen / Booksmr): the script matches Age exactly.
   const AGE_GROUPS = {
-    en: [
-      { label: "Young Children", values: ["Young Children"] },
-      { label: "Children", values: ["Children"] },
-      { label: "Teen", values: ["Teen"] },
-      { label: "Young Adult", values: ["Young Adult"] },
-      { label: "Adult", values: ["Adult", "Adults"] },
-    ],
-    mr: [
-      { label: "प्रौढ", values: ["प्रौढ", "प्रौढ "] },
-      { label: "युवा / प्रौढ", values: ["युवा / प्रौढ"] },
-      { label: "सर्व वयोगट", values: ["सर्व वयोगट"] },
-      { label: "पालकांसाठी", values: ["पालकांसाठी"] },
-    ],
+    en: ["Young Children", "Children", "Teen", "Young Adult", "Adult"],
+    mr: ["प्रौढ", "युवा / प्रौढ", "सर्व वयोगट", "पालकांसाठी"],
   };
 
   const els = {
@@ -84,7 +73,7 @@
   async function loadFilters() {
     const language = lang();
     resetSelect(els.age);
-    (AGE_GROUPS[language] || []).forEach((group, i) => addOption(els.age, String(i), group.label));
+    (AGE_GROUPS[language] || []).forEach((age) => addOption(els.age, age, age));
 
     resetSelect(els.genre);
     try {
@@ -99,11 +88,6 @@
     } catch (error) {
       console.error("ARC: could not load genre list", error);
     }
-  }
-
-  function selectedAgeValues() {
-    const group = (AGE_GROUPS[lang()] || [])[Number(els.age.value)];
-    return els.age.value !== "" && group ? group.values : [];
   }
 
   // ---- Search
@@ -146,7 +130,7 @@
       const found = await API.searchBooks({
         query,
         genre: els.genre.value,
-        ageGroups: selectedAgeValues(),
+        ageGroup: els.age.value,
       });
       if (id !== searchId) return;
       render(found);

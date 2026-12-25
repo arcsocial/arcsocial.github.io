@@ -51,26 +51,17 @@
   let controller = null;
 
   /*
-   * searchBooks({ query, genre, author, ageGroups })
-   * ageGroups is a list of exact Age values. The API matches one value per request,
-   * so when there are several (e.g. "Adult" and "Adults") one request is sent per
-   * value and the results are merged and sorted by author surname.
+   * searchBooks({ query, genre, author, ageGroup })
+   * ageGroup is an exact Age value from the catalogue sheet, or empty for any age.
    * A new search cancels the one still in progress (it rejects with AbortError).
    */
   async function searchBooks(criteria) {
     if (controller) controller.abort();
     controller = new AbortController();
-    const signal = controller.signal;
-    const base = { query: criteria.query, genre: criteria.genre, author: criteria.author };
-    const ages = criteria.ageGroups && criteria.ageGroups.length ? criteria.ageGroups : [""];
-
-    const lists = await Promise.all(
-      ages.map((age) => request(Object.assign({}, base, { ageGroup: age }), signal))
+    return request(
+      { query: criteria.query, genre: criteria.genre, author: criteria.author, ageGroup: criteria.ageGroup },
+      controller.signal
     );
-    if (lists.length === 1) return lists[0];
-    return lists
-      .flat()
-      .sort((a, b) => String(a.LName || "").localeCompare(String(b.LName || "")));
   }
 
   // Cover and synopsis from Google Books (port of the live getBookInfo).

@@ -9,3 +9,6 @@ INSTAGRAM-REELS-GUIDE.md
 plan-design/
 test.html
 media/**/README.txt
+
+# Google Apps Script source (the catalogue API): kept out of GitHub
+*.gs
