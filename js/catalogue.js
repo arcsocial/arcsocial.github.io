@@ -38,13 +38,10 @@
   };
 
   let books = [];
-  let hasSearched = false;
   let searchId = 0;
-  let message = { key: "catalogue.msg.prompt" };
 
-  // ---- Status message (re-rendered on language change, so it stores the key, not text)
+  // ---- Status message
   function showMessage(key, count) {
-    message = { key, count };
     els.message.removeAttribute("data-i18n");
     let text = t(key);
     if (count !== undefined) {
@@ -103,23 +100,20 @@
     controls.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
   }
 
-  // options.reveal = false skips the scroll (used when the language switch re-runs a search).
-  async function search(options) {
-    const reveal = !(options && options.reveal === false);
+  async function search() {
     let query = els.query.value.trim();
     const filtered = els.genre.value !== "" || els.age.value !== "";
     if (!filtered && !longEnough(query)) {
       clearResults();
       showMessage("catalogue.msg.min-chars");
-      if (reveal) revealStatus();
+      revealStatus();
       return;
     }
 
     const id = ++searchId;
-    hasSearched = true;
     clearResults(); // remove the previous search's results while the new one runs
     showMessage("catalogue.msg.searching");
-    if (reveal) revealStatus();
+    revealStatus();
     els.results.setAttribute("aria-busy", "true");
 
     try {
@@ -311,17 +305,19 @@
 
   els.retry.addEventListener("click", search);
 
-  els.clear.addEventListener("click", () => {
+  // Empty the search box and filters and drop any results (Clear filters, language switch).
+  function resetSearch(messageKey) {
     searchId++; // ignore any search still in progress
     els.results.removeAttribute("aria-busy"); // that search will not clear it now
     form.reset();
     els.query.value = "";
     els.genre.value = "";
     els.age.value = "";
-    hasSearched = false;
     clearResults();
-    showMessage("msg.catalogue.cleared");
-  });
+    showMessage(messageKey);
+  }
+
+  els.clear.addEventListener("click", () => resetSearch("msg.catalogue.cleared"));
 
   els.results.addEventListener("click", (e) => {
     const row = e.target.closest(".book-row");
@@ -347,10 +343,10 @@
   showMessage("catalogue.msg.prompt");
   const ready = loadFilters();
 
+  // The other language is a different catalogue: start again with an empty search.
   document.addEventListener("arc:languagechange", () => {
-    showMessage(message.key, message.count);
+    resetSearch("catalogue.msg.prompt");
     loadFilters();
-    if (hasSearched) search({ reveal: false }); // the other language is a different catalogue
   });
 
   const q = (params.get("q") || "").trim();
