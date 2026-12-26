@@ -214,6 +214,7 @@ window.ARC_I18N = {
     "visit.library-hours": "LIBRARY HOURS",
     "visit.monday-saturday-10-am-1": "Monday – Saturday<br>10 am – 1 pm · 5 pm – 8 pm",
     "visit.get-in-touch": "GET IN TOUCH",
+    "visit.whatsapp": "Message us on WhatsApp",
 
     // ---- booklist
     "booklist.pune-marathi-granthalay": "PUNE MARATHI GRANTHALAY",
@@ -440,6 +441,7 @@ window.ARC_I18N = {
     "visit.library-hours": "वेळा",
     "visit.monday-saturday-10-am-1": "सोमवार – शनिवार<br>सकाळी १० – १ · संध्याकाळी ५ – ८",
     "visit.get-in-touch": "संपर्क",
+    "visit.whatsapp": "WhatsApp वर संदेश पाठवा",  // REVIEW
 
     // ---- booklist
     "booklist.pune-marathi-granthalay": "पुणे मराठी ग्रंथालय",  // REVIEW

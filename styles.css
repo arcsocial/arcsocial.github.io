@@ -842,6 +842,27 @@ p {
   color: inherit;
 }
 
+/* WhatsApp chat button next to the phone number */
+.visit-detail .whatsapp-link {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 8px;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: #edf1e7;
+  color: var(--green);
+  transition: background .15s, color .15s;
+}
+
+.visit-detail .whatsapp-link:hover,
+.visit-detail .whatsapp-link:focus-visible {
+  background: var(--green);
+  color: var(--white);
+  text-decoration: none;
+}
+
 /* ------------------------------------------------------------
  * Footer
  * ------------------------------------------------------------ */
