@@ -1656,13 +1656,16 @@ p {
   border-top: 1px solid #e3e5da;
 }
 
+/* Desktop: one line per book in aligned columns: title | author | genre | age | PMG.
+   Phones (max-width: 760px, below) go back to title over "author · genre · age". */
 .book-row {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(0, 1.5fr) minmax(0, 1.1fr) minmax(0, .9fr) 44px;
+  column-gap: 20px;
+  align-items: baseline;
   width: 100%;
-  padding: 11px 56px 11px 10px;
+  padding: 11px 10px;
   border: 0;
   background: transparent;
   color: var(--ink);
@@ -1683,15 +1686,30 @@ p {
 }
 
 .book-row-meta {
+  display: contents; /* its three spans become grid cells */
+}
+
+.book-row-title,
+.book-row-meta > span {
+  overflow-wrap: anywhere;
+}
+
+.book-row-author {
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.book-row-genre,
+.book-row-age {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.45;
 }
 
 .pmg-badge {
-  position: absolute;
-  top: 12px;
-  right: 10px;
+  grid-column: 5;
+  justify-self: end;
   padding: 2px 6px;
   border-radius: 2px;
   background: var(--lime);
@@ -1788,11 +1806,32 @@ p {
   .book-results.has-alphabet {
     padding-right: 26px;
   }
+  .book-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-right: 56px;
+  }
   .book-row-title {
     font-size: 13px;
   }
   .book-row-meta {
+    display: block;
+    color: var(--muted);
     font-size: 11px;
+    line-height: 1.45;
+  }
+  .book-row-meta > span {
+    color: inherit;
+    font-size: inherit;
+  }
+  .book-row-meta > span:not(:empty) ~ span:not(:empty)::before {
+    content: " · ";
+  }
+  .pmg-badge {
+    position: absolute;
+    top: 12px;
+    right: 10px;
   }
   .book-dialog {
     padding: 22px 18px;

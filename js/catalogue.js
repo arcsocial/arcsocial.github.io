@@ -230,12 +230,20 @@
     title.textContent = String(book.Title || "").trim();
     button.appendChild(title);
 
+    // Author, genre and age: aligned columns on desktop, "a · b · c" on phones (styles.css).
+    // All three are always added, even when empty, so the desktop columns line up.
     const meta = document.createElement("span");
     meta.className = "book-row-meta";
-    meta.textContent = [book.Author, book.Genre || book.Category, book.Age]
-      .map((part) => String(part || "").trim())
-      .filter(Boolean)
-      .join(" · ");
+    [
+      ["book-row-author", book.Author],
+      ["book-row-genre", book.Genre || book.Category],
+      ["book-row-age", book.Age],
+    ].forEach(([className, value]) => {
+      const part = document.createElement("span");
+      part.className = className;
+      part.textContent = String(value || "").trim();
+      meta.appendChild(part);
+    });
     button.appendChild(meta);
 
     if (isPmgNumber(book.Number)) {
